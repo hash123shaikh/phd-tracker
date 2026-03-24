@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhD Hunt — Hasan Shaikh</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #0b0a08;
+  --surface:   #111009;
+  --card:      #181611;
+  --card-hover:#1f1d16;
+  --border:    #2a2720;
+  --border-hi: #3d3928;
+  --gold:      #c8a45a;
+  --gold-dim:  #8a6e36;
+  --gold-light:#e8d49a;
+  --cream:     #ede5d0;
+  --muted:     #6a6050;
+  --muted-hi:  #9a8e78;
+  --blue:      #4a7fcb;
+  --blue-dim:  #1e3a5c;
+  --blue-light:#a8c4e8;
+  --green:     #4a9e6a;
+  --green-dim: #1a3e2a;
+  --green-light:#a8d4b8;
+  --amber:     #c8783a;
+  --amber-dim: #4a2c14;
+  --amber-light:#e8b88a;
+  --purple:    #7a5abf;
+  --purple-dim:#2e1f5c;
+  --purple-light:#c4aee8;
+  --red:       #c84a4a;
+  --red-dim:   #4a1a1a;
+  --red-light: #e8aaaa;
+  --radius:    10px;
+  --radius-sm: 6px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body {
+  font-family:'Outfit',sans-serif;
+  background: var(--bg);
+  color: var(--cream);
+  min-height:100vh;
+  font-size:14px;
+  background-image: radial-gradient(circle, #1e1c14 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(180deg, #0f0e0a 0%, #0b0a08 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 32px 24px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.header-inner { max-width:960px; margin:0 auto; }
+.header-row { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+.header-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;
+  font-weight:300;
+  letter-spacing:1px;
+  color: var(--cream);
+  line-height:1.1;
+}
+.header-title span { color: var(--gold); font-style:italic; }
+.header-meta { font-size:12px; color:var(--muted-hi); margin-top:6px; letter-spacing:0.5px; font-weight:300; }
+.header-badge {
+  background: rgba(200,164,90,0.08);
+  border: 1px solid var(--gold-dim);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size:12px;
+  color: var(--gold);
+  letter-spacing:0.5px;
+  font-weight:400;
+  white-space:nowrap;
+}
+
+/* ── STATS ── */
+.stats-bar { max-width:960px; margin:20px auto 0; padding:0 24px; display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 10px;
+  text-align:center;
+  transition: border-color 0.2s;
+}
+.stat:hover { border-color: var(--border-hi); }
+.stat-val {
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  font-weight:400;
+  line-height:1;
+  color: var(--cream);
+}
+.stat-val.gold { color: var(--gold); }
+.stat-val.green { color: var(--green-light); }
+.stat-val.amber { color: var(--amber-light); }
+.stat-val.purple { color: var(--purple-light); }
+.stat-val.red { color: var(--red-light); }
+.stat-lbl { font-size:10px; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:0.8px; font-weight:400; }
+
+/* ── TABS ── */
+.tabs-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  position: sticky;
+  top:0; z-index:50;
+}
+.tabs { max-width:960px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; }
+.tabs-left { display:flex; }
+.tab {
+  padding:14px 22px;
+  font-size:13px;
+  font-weight:500;
+  color: var(--muted);
+  cursor:pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+  letter-spacing:0.3px;
+  white-space:nowrap;
+}
+.tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.tab-badge {
+  display:inline-block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size:10px;
+  padding:1px 7px;
+  border-radius:10px;
+  margin-left:7px;
+  font-weight:400;
+}
+.tab.active .tab-badge { background: rgba(200,164,90,0.1); border-color: var(--gold-dim); color: var(--gold); }
+.toolbar { display:flex; gap:6px; }
+.tool-btn {
+  font-size:11px;
+  font-family:'Outfit',sans-serif;
+  padding:5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--muted-hi);
+  cursor:pointer;
+  transition: all 0.15s;
+  letter-spacing:0.3px;
+  white-space:nowrap;
+}
+.tool-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+/* ── MAIN ── */
+.main { max-width:960px; margin:0 auto; padding:20px 24px 80px; }
+
+/* ── WEEK CARD ── */
+.week-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.week-card:hover { border-color: var(--border-hi); }
+
+.week-header {
+  display:flex; align-items:center; gap:14px;
+  padding: 14px 18px;
+  cursor:pointer;
+  background: var(--card);
+  user-select:none;
+}
+.week-number {
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;
+  font-weight:300;
+  color: var(--gold-dim);
+  min-width:36px;
+  line-height:1;
+}
+.week-number.current-wk { color: var(--gold); }
+.week-info { flex:1; min-width:0; }
+.week-name {
+  font-size:14px; font-weight:500; color:var(--cream);
+  display:flex; align-items:center; gap:8px;
+}
+.current-tag {
+  font-size:9px; font-weight:500;
+  background: rgba(200,164,90,0.12);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  padding: 2px 8px; border-radius:10px;
+  text-transform:uppercase; letter-spacing:0.8px;
+}
+.week-sub { font-size:11px; color:var(--muted); margin-top:2px; font-weight:300; }
+.week-right { display:flex; align-items:center; gap:14px; flex-shrink:0; }
+.week-prog { min-width:120px; }
+.prog-track { height:3px; background: var(--border); border-radius:2px; overflow:hidden; }
+.prog-fill { height:100%; border-radius:2px; transition:width 0.4s ease; }
+.pf-gold { background: var(--gold); }
+.pf-green { background: var(--green); }
+.prog-label { font-size:10px; color:var(--muted); text-align:right; margin-top:4px; font-family:monospace; }
+.wk-count {
+  font-size:11px; color:var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius:10px;
+  padding:2px 10px;
+  font-family:monospace;
+  white-space:nowrap;
+}
+.wk-count.done { border-color:var(--green-dim); color:var(--green-light); background:rgba(74,158,106,0.06); }
+.wk-count.live { border-color:var(--gold-dim); color:var(--gold); background:rgba(200,164,90,0.06); }
+.chevron { font-size:20px; color:var(--muted); transition:transform 0.2s; line-height:1; }
+.chevron.open { transform:rotate(90deg); }
+
+/* ── WEEK BODY ── */
+.week-body { background: var(--surface); border-top: 1px solid var(--border); }
+.week-body.hidden { display:none; }
+.entries-wrap { padding: 10px 14px; }
+.empty-msg { padding:14px 4px; font-size:12px; color:var(--muted); font-style:italic; font-weight:300; }
+
+/* ── ENTRY CARD ── */
+.entry-card {
+  display:flex; align-items:center; gap:12px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+  cursor:pointer;
+  transition: all 0.15s;
+  position:relative;
+  overflow:hidden;
+}
+.entry-card::before {
+  content:'';
+  position:absolute; left:0; top:0; bottom:0;
+  width:3px;
+}
+.entry-card:hover { border-color:var(--border-hi); background:var(--card-hover); }
+.ec-pending::before { background:var(--muted); }
+.ec-contacted::before, .ec-applied::before { background:var(--blue); }
+.ec-followup1::before, .ec-followup2::before { background:var(--amber); }
+.ec-replied::before, .ec-offer::before { background:var(--green); }
+.ec-interview::before { background:var(--purple); }
+.ec-rejected::before { background:var(--red); }
+
+.entry-main { flex:1; min-width:0; }
+.entry-name { font-size:13px; font-weight:500; color:var(--cream); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.entry-sub { font-size:11px; color:var(--muted-hi); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:300; }
+.entry-right { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.fu-indicator {
+  font-size:10px; color:var(--amber-light);
+  background: var(--amber-dim);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-family:monospace;
+  white-space:nowrap;
+}
+.fu-overdue { color:var(--red-light); background:var(--red-dim); }
+.fu-done { color:var(--green-light); background:var(--green-dim); }
+.status-pill {
+  font-size:10px; font-weight:500;
+  padding:3px 9px; border-radius:10px;
+  white-space:nowrap; letter-spacing:0.2px;
+  font-family:'Outfit',sans-serif;
+}
+.sp-pending { background:var(--bg); color:var(--muted); border:1px solid var(--border); }
+.sp-contacted,.sp-applied { background:var(--blue-dim); color:var(--blue-light); }
+.sp-followup1,.sp-followup2 { background:var(--amber-dim); color:var(--amber-light); }
+.sp-replied,.sp-offer { background:var(--green-dim); color:var(--green-light); }
+.sp-interview { background:var(--purple-dim); color:var(--purple-light); }
+.sp-rejected { background:var(--red-dim); color:var(--red-light); }
+
+.entry-del {
+  background:none; border:none;
+  color:var(--border);
+  cursor:pointer; font-size:16px;
+  padding:2px 4px; line-height:1;
+  transition:color 0.15s; flex-shrink:0;
+}
+.entry-del:hover { color:var(--red); }
+
+.add-entry-btn {
+  display:flex; align-items:center; gap:8px;
+  width:100%; padding:9px 12px;
+  background:transparent;
+  border:1px dashed var(--border);
+  border-radius:var(--radius-sm);
+  color:var(--muted);
+  cursor:pointer;
+  font-size:12px; font-weight:400;
+  font-family:'Outfit',sans-serif;
+  transition: all 0.15s;
+  letter-spacing:0.3px;
+  margin-top: 4px;
+}
+.add-entry-btn:hover { border-color:var(--gold-dim); color:var(--gold); }
+.add-entry-btn span { font-size:16px; line-height:1; }
+
+/* ── DRAWER ── */
+.backdrop {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:200;
+  opacity:0; pointer-events:none;
+  transition:opacity 0.25s;
+  backdrop-filter: blur(2px);
+}
+.backdrop.open { opacity:1; pointer-events:all; }
+
+.drawer {
+  position:fixed; top:0; right:0; bottom:0;
+  width: min(520px, 100vw);
+  background: var(--card);
+  border-left: 1px solid var(--border);
+  z-index:201;
+  display:flex; flex-direction:column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  overflow:hidden;
+}
+.drawer::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0;
+  height:1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+.drawer.open { transform: translateX(0); }
+
+.drawer-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  flex-shrink:0;
+  background: var(--surface);
+}
+.drawer-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px; font-weight:400;
+  color:var(--cream); letter-spacing:0.3px;
+}
+.drawer-subtitle { font-size:11px; color:var(--muted); margin-top:3px; font-weight:300; }
+.drawer-close {
+  background:none; border:1px solid var(--border);
+  border-radius:6px; padding:6px 10px;
+  color:var(--muted); cursor:pointer;
+  font-size:14px; line-height:1;
+  transition:all 0.15s; flex-shrink:0;
+}
+.drawer-close:hover { border-color:var(--red); color:var(--red); }
+
+.drawer-body {
+  flex:1; overflow-y:auto; padding:20px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.drawer-body::-webkit-scrollbar { width:4px; }
+.drawer-body::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+
+.field-group { margin-bottom:16px; }
+.field-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+.field-section {
+  font-size:10px; color:var(--gold-dim); text-transform:uppercase;
+  letter-spacing:1px; font-weight:500;
+  margin: 20px 0 10px;
+  display:flex; align-items:center; gap:8px;
+}
+.field-section::after { content:''; flex:1; height:1px; background:var(--border); }
+label {
+  display:block; font-size:11px; color:var(--muted-hi);
+  margin-bottom:5px; font-weight:400; letter-spacing:0.3px;
+}
+input[type=text], input[type=email], input[type=date], input[type=url], textarea, select {
+  width:100%; padding:9px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--cream);
+  font-family:'Outfit',sans-serif;
+  font-size:13px; font-weight:400;
+  outline:none;
+  transition: border-color 0.15s;
+  -webkit-appearance:none;
+}
+input[type=text]:focus, input[type=email]:focus, input[type=date]:focus,
+input[type=url]:focus, textarea:focus, select:focus {
+  border-color: var(--gold-dim);
+  background: #131108;
+}
+input[type=date]::-webkit-calendar-picker-indicator { filter:invert(0.5) sepia(1) saturate(2) hue-rotate(10deg); }
+textarea { resize:vertical; min-height:70px; line-height:1.5; }
+select option { background: var(--card); color:var(--cream); }
+select { cursor:pointer; }
+
+.drawer-footer {
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  display:flex; gap:8px; justify-content:flex-end;
+  flex-shrink:0; background:var(--surface);
+}
+.btn-save {
+  padding:9px 24px;
+  background: var(--gold);
+  color: #0b0a08;
+  border:none; border-radius:var(--radius-sm);
+  font-size:13px; font-weight:600;
+  font-family:'Outfit',sans-serif;
+  cursor:pointer; transition:opacity 0.15s;
+  letter-spacing:0.3px;
+}
+.btn-save:hover { opacity:0.85; }
+.btn-cancel {
+  padding:9px 18px;
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  font-size:13px; font-weight:400;
+  font-family:'Outfit',sans-serif;
+  cursor:pointer; transition:all 0.15s;
+}
+.btn-cancel:hover { border-color:var(--border-hi); color:var(--muted-hi); }
+
+/* ── STATUS SELECT ── */
+.status-select-row { display:flex; flex-wrap:wrap; gap:6px; }
+.status-opt {
+  font-size:11px; padding:5px 12px;
+  border-radius:10px; cursor:pointer;
+  border:1px solid var(--border);
+  background:var(--bg); color:var(--muted);
+  transition:all 0.15s; font-family:'Outfit',sans-serif;
+  font-weight:400;
+}
+.status-opt.selected-pending { background:var(--bg); color:var(--muted-hi); border-color:var(--muted); }
+.status-opt.selected-contacted,.status-opt.selected-applied { background:var(--blue-dim); color:var(--blue-light); border-color:var(--blue-dim); }
+.status-opt.selected-followup1,.status-opt.selected-followup2 { background:var(--amber-dim); color:var(--amber-light); border-color:var(--amber-dim); }
+.status-opt.selected-replied,.status-opt.selected-offer { background:var(--green-dim); color:var(--green-light); border-color:var(--green-dim); }
+.status-opt.selected-interview { background:var(--purple-dim); color:var(--purple-light); border-color:var(--purple-dim); }
+.status-opt.selected-rejected { background:var(--red-dim); color:var(--red-light); border-color:var(--red-dim); }
+
+@media(max-width:600px){
+  .stats-bar { grid-template-columns:repeat(3,1fr); }
+  .stat:nth-child(4),.stat:nth-child(5) { display:none; }
+  .week-prog { display:none; }
+  .header-title { font-size:26px; }
+  .field-row { grid-template-columns:1fr; }
+  .toolbar .tool-btn { font-size:10px; padding:4px 8px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-row">
+      <div>
+        <h1 class="header-title">PhD <span>Hunt</span> Tracker</h1>
+        <div class="header-meta">Hasan Shaikh &nbsp;·&nbsp; QIRAIL, Dept. of Radiation Oncology, CMC Vellore</div>
+      </div>
+      <div class="header-badge">24 Mar – 28 Apr 2025 &nbsp;·&nbsp; 5 Weeks</div>
+    </div>
+    <div class="stats-bar" style="padding:16px 0 0; max-width:100%;" id="stats"></div>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <div class="tabs">
+    <div class="tabs-left">
+      <div class="tab active" onclick="switchTab('outreach')" id="tab-o">
+        Professor Outreach <span class="tab-badge" id="tc-o">0/50</span>
+      </div>
+      <div class="tab" onclick="switchTab('applications')" id="tab-a">
+        PhD Applications <span class="tab-badge" id="tc-a">0/15</span>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="tool-btn" onclick="exportData()">↓ Export</button>
+      <label class="tool-btn" style="cursor:pointer">↑ Import<input type="file" accept=".json" style="display:none" onchange="importData(event)"></label>
+    </div>
+  </div>
+</div>
+
+<div class="main" id="main"></div>
+
+<!-- DRAWER -->
+<div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div>
+      <div class="drawer-title" id="drawer-title">Add Entry</div>
+      <div class="drawer-subtitle" id="drawer-sub">Week 1 &nbsp;·&nbsp; Professor Outreach</div>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-footer">
+    <button class="btn-cancel" onclick="closeDrawer()">Cancel</button>
+    <button class="btn-save" onclick="saveEntry()">Save Entry</button>
+  </div>
+</div>
+
+<script>
+const WEEKS = [
+  {label:"Week 1", dates:"Mar 24 – Mar 30"},
+  {label:"Week 2", dates:"Mar 31 – Apr 6"},
+  {label:"Week 3", dates:"Apr 7 – Apr 13"},
+  {label:"Week 4", dates:"Apr 14 – Apr 20"},
+  {label:"Week 5", dates:"Apr 21 – Apr 28"},
+];
+const WEEK_START = [
+  new Date(2025,2,24),new Date(2025,2,31),new Date(2025,3,7),new Date(2025,3,14),new Date(2025,3,21)
+];
+const WEEK_END = [
+  new Date(2025,2,30),new Date(2025,3,6),new Date(2025,3,13),new Date(2025,3,20),new Date(2025,3,28)
+];
+
+const OUTREACH_STATUSES = ["pending","contacted","followup1","followup2","replied","interview","rejected"];
+const APP_STATUSES      = ["pending","applied","interview","offer","rejected"];
+const STATUS_LABEL = {
+  pending:"Pending", contacted:"Contacted", followup1:"Follow-up 1",
+  followup2:"Follow-up 2", replied:"Replied", interview:"Interview",
+  offer:"Offer", applied:"Applied", rejected:"Rejected"
+};
+
+let tab = "outreach";
+let openW = {0:true,1:false,2:false,3:false,4:false};
+let data = {
+  outreach:{0:[],1:[],2:[],3:[],4:[]},
+  applications:{0:[],1:[],2:[],3:[],4:[]}
+};
+let drawerMode = null; // {mode:'add'|'edit', tab, week, idx}
+
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+function load(){
+  try{
+    const r = localStorage.getItem("phdhunt_v3");
+    if(r){
+      const p = JSON.parse(r);
+      if(p.data) data = p.data;
+      if(p.openW) openW = p.openW;
+      if(p.tab) tab = p.tab;
+    }
+  }catch(e){}
+  for(let i=0;i<5;i++){
+    if(!data.outreach[i]) data.outreach[i]=[];
+    if(!data.applications[i]) data.applications[i]=[];
+  }
+}
+
+function save(){
+  try{ localStorage.setItem("phdhunt_v3",JSON.stringify({data,openW,tab})); }catch(e){}
+}
+
+function isCurrent(i){ const t=new Date(); return t>=WEEK_START[i]&&t<=WEEK_END[i]; }
+function isPast(i){ return new Date()>WEEK_END[i]; }
+
+function switchTab(t){
+  tab=t;
+  ["outreach","applications"].forEach(k=>{
+    document.getElementById("tab-"+k.charAt(0)).classList.toggle("active",k===t);
+  });
+  save(); render();
+}
+
+function toggleWeek(i){
+  openW[i]=!openW[i]; save(); render();
+}
+
+function getStatusClass(s){
+  const m={pending:"ec-pending",contacted:"ec-contacted",followup1:"ec-followup1",
+    followup2:"ec-followup2",replied:"ec-replied",interview:"ec-interview",
+    rejected:"ec-rejected",applied:"ec-applied",offer:"ec-offer"};
+  return m[s]||"ec-pending";
+}
+function getPillClass(s){
+  const m={pending:"sp-pending",contacted:"sp-contacted",followup1:"sp-followup1",
+    followup2:"sp-followup2",replied:"sp-replied",interview:"sp-interview",
+    rejected:"sp-rejected",applied:"sp-applied",offer:"sp-offer"};
+  return m[s]||"sp-pending";
+}
+
+function fuIndicator(entry){
+  const today = new Date(); today.setHours(0,0,0,0);
+  // Follow-up 1
+  if(entry.followUp1Due && !entry.followUp1Sent){
+    const d=new Date(entry.followUp1Due);
+    const diff=Math.ceil((d-today)/(1000*60*60*24));
+    if(diff<0) return `<span class="fu-indicator fu-overdue">F1 overdue</span>`;
+    if(diff<=3) return `<span class="fu-indicator">F1 in ${diff}d</span>`;
+  }
+  if(entry.followUp2Due && !entry.followUp2Sent){
+    const d=new Date(entry.followUp2Due);
+    const diff=Math.ceil((d-today)/(1000*60*60*24));
+    if(diff<0) return `<span class="fu-indicator fu-overdue">F2 overdue</span>`;
+    if(diff<=3) return `<span class="fu-indicator">F2 in ${diff}d</span>`;
+  }
+  if(entry.followUp1Sent && !entry.followUp2Sent && entry.followUp2Due){
+    return `<span class="fu-indicator fu-done">F1 ✓</span>`;
+  }
+  if(entry.followUp2Sent) return `<span class="fu-indicator fu-done">F2 ✓</span>`;
+  return "";
+}
+
+function renderStats(){
+  const o = Object.values(data.outreach).flat();
+  const a = Object.values(data.applications).flat();
+  const oContacted = o.filter(x=>x.status!=="pending").length;
+  const interviews = [...o,...a].filter(x=>x.status==="interview").length;
+  const fuDue = o.filter(x=>{
+    const today=new Date(); today.setHours(0,0,0,0);
+    if(x.followUp1Due&&!x.followUp1Sent){ const d=new Date(x.followUp1Due); if(d<=today) return true; }
+    if(x.followUp2Due&&!x.followUp2Sent){ const d=new Date(x.followUp2Due); if(d<=today) return true; }
+    return false;
+  }).length;
+
+  document.getElementById("stats").innerHTML = `
+    <div class="stat"><div class="stat-val gold">${o.length}<span style="font-size:16px;color:var(--gold-dim)">/50</span></div><div class="stat-lbl">Outreach</div></div>
+    <div class="stat"><div class="stat-val green">${a.length}<span style="font-size:16px;color:var(--muted)">/15</span></div><div class="stat-lbl">Applications</div></div>
+    <div class="stat"><div class="stat-val">${oContacted}</div><div class="stat-lbl">Contacted</div></div>
+    <div class="stat"><div class="stat-val ${fuDue>0?'amber':''}">${fuDue}</div><div class="stat-lbl">Follow-ups Due</div></div>
+    <div class="stat"><div class="stat-val ${interviews>0?'purple':''}">${interviews}</div><div class="stat-lbl">Interviews</div></div>
+  `;
+  document.getElementById("tc-o").textContent = o.length+"/50";
+  document.getElementById("tc-a").textContent = a.length+"/15";
+}
+
+function render(){ renderStats(); renderWeeks(); }
+
+function renderWeeks(){
+  const isO = tab==="outreach";
+  const target = isO?10:3;
+  let html="";
+
+  WEEKS.forEach((w,i)=>{
+    const items = data[tab][i]||[];
+    const pct = Math.min(Math.round((items.length/target)*100),100);
+    const open = !!openW[i];
+    const cur = isCurrent(i);
+    const past = isPast(i);
+    let cntCls = "";
+    if(past && items.length>=target) cntCls="done";
+    else if(cur) cntCls="live";
+
+    html+=`<div class="week-card">
+      <div class="week-header" onclick="toggleWeek(${i})">
+        <div class="week-number ${cur?"current-wk":""}">${i+1}</div>
+        <div class="week-info">
+          <div class="week-name">${w.label}${cur?` <span class="current-tag">Current</span>`:""}</div>
+          <div class="week-sub">${w.dates} &nbsp;·&nbsp; Target: ${target} ${isO?"professors":"positions"}</div>
+        </div>
+        <div class="week-right">
+          <div class="week-prog">
+            <div class="prog-track"><div class="prog-fill ${isO?"pf-gold":"pf-green"}" style="width:${pct}%"></div></div>
+            <div class="prog-label">${items.length} / ${target}</div>
+          </div>
+          <span class="wk-count ${cntCls}">${items.length}/${target}</span>
+          <span class="chevron ${open?"open":""}">›</span>
+        </div>
+      </div>
+      <div class="week-body ${open?"":"hidden"}">
+        <div class="entries-wrap">`;
+
+    if(items.length===0){
+      html+=`<div class="empty-msg">No entries yet — add your first ${isO?"professor":"position"} below.</div>`;
+    } else {
+      items.forEach((it,idx)=>{
+        const name = isO ? (it.professorName||"Unnamed") : (it.positionName||"Unnamed");
+        const sub  = isO
+          ? [it.department,it.university,it.country].filter(Boolean).join(" · ")
+          : [it.deadline?("Deadline: "+it.deadline):"",it.contactInfo].filter(Boolean).join(" · ");
+        const fu = isO ? fuIndicator(it) : "";
+        html+=`<div class="entry-card ${getStatusClass(it.status)}" onclick="openEdit(${i},${idx})">
+          <div class="entry-main">
+            <div class="entry-name">${esc(name)}</div>
+            ${sub?`<div class="entry-sub">${esc(sub)}</div>`:""}
+          </div>
+          <div class="entry-right">
+            ${fu}
+            <span class="status-pill ${getPillClass(it.status)}">${STATUS_LABEL[it.status]||it.status}</span>
+            <button class="entry-del" onclick="event.stopPropagation();delEntry(${i},${idx})">×</button>
+          </div>
+        </div>`;
+      });
+    }
+
+    html+=`<button class="add-entry-btn" onclick="openAdd(${i})"><span>+</span> Add ${isO?"Professor":"Position"}</button>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  document.getElementById("main").innerHTML = html;
+}
+
+function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+// ── DRAWER ──
+function openAdd(week){
+  drawerMode = {mode:"add", tab, week, idx:null};
+  document.getElementById("drawer-title").textContent = "Add Entry";
+  document.getElementById("drawer-sub").textContent = WEEKS[week].label+" · "+(tab==="outreach"?"Professor Outreach":"PhD Application");
+  const empty = tab==="outreach"
+    ? {professorName:"",university:"",department:"",country:"",researchFocus:"",email:"",dateEmailSent:"",followUp1Due:"",followUp1Sent:"",followUp2Due:"",followUp2Sent:"",responseDate:"",status:"pending",profileLink:""}
+    : {positionName:"",deadline:"",contactInfo:"",status:"pending"};
+  buildForm(empty);
+  openDrawer();
+}
+
+function openEdit(week,idx){
+  drawerMode = {mode:"edit", tab, week, idx};
+  const it = data[tab][week][idx];
+  document.getElementById("drawer-title").textContent = "Edit Entry";
+  document.getElementById("drawer-sub").textContent = WEEKS[week].label+" · "+(tab==="outreach"?"Professor Outreach":"PhD Application");
+  buildForm(it);
+  openDrawer();
+}
+
+function buildForm(it){
+  let html="";
+  if(tab==="outreach"){
+    const statuses=OUTREACH_STATUSES;
+    html=`
+    <div class="field-section">Basic Info</div>
+    <div class="field-group"><label>Professor Name</label><input type="text" id="f-professorName" value="${esc(it.professorName||"")}" placeholder="e.g. Prof. Igor Shuryak"></div>
+    <div class="field-row">
+      <div class="field-group"><label>University</label><input type="text" id="f-university" value="${esc(it.university||"")}" placeholder="e.g. Columbia University"></div>
+      <div class="field-group"><label>Department</label><input type="text" id="f-department" value="${esc(it.department||"")}" placeholder="e.g. Radiation Oncology"></div>
+    </div>
+    <div class="field-group"><label>Country</label><input type="text" id="f-country" value="${esc(it.country||"")}" placeholder="e.g. United States"></div>
+    <div class="field-group"><label>Research Focus</label><textarea id="f-researchFocus" placeholder="Brief description of their research area...">${esc(it.researchFocus||"")}</textarea></div>
+
+    <div class="field-section">Contact</div>
+    <div class="field-group"><label>Email Address</label><input type="email" id="f-email" value="${esc(it.email||"")}" placeholder="professor@university.edu"></div>
+    <div class="field-group"><label>Profile / Scholar Link</label><input type="url" id="f-profileLink" value="${esc(it.profileLink||"")}" placeholder="https://scholar.google.com/..."></div>
+
+    <div class="field-section">Timeline</div>
+    <div class="field-row">
+      <div class="field-group"><label>Date Email Sent</label><input type="date" id="f-dateEmailSent" value="${it.dateEmailSent||""}"></div>
+      <div class="field-group"><label>Response Date</label><input type="date" id="f-responseDate" value="${it.responseDate||""}"></div>
+    </div>
+    <div class="field-row">
+      <div class="field-group"><label>Follow-up 1 Due</label><input type="date" id="f-followUp1Due" value="${it.followUp1Due||""}"></div>
+      <div class="field-group"><label>Follow-up 1 Sent</label><input type="date" id="f-followUp1Sent" value="${it.followUp1Sent||""}"></div>
+    </div>
+    <div class="field-row">
+      <div class="field-group"><label>Follow-up 2 Due</label><input type="date" id="f-followUp2Due" value="${it.followUp2Due||""}"></div>
+      <div class="field-group"><label>Follow-up 2 Sent</label><input type="date" id="f-followUp2Sent" value="${it.followUp2Sent||""}"></div>
+    </div>
+
+    <div class="field-section">Status</div>
+    <div class="status-select-row" id="status-row">
+      ${statuses.map(s=>`<div class="status-opt${it.status===s?" selected-"+s:""}" onclick="selectStatus('${s}')">${STATUS_LABEL[s]}</div>`).join("")}
+    </div>
+    <input type="hidden" id="f-status" value="${it.status||"pending"}">`;
+  } else {
+    const statuses=APP_STATUSES;
+    html=`
+    <div class="field-section">Position Info</div>
+    <div class="field-group"><label>Position Name / University</label><input type="text" id="f-positionName" value="${esc(it.positionName||"")}" placeholder="e.g. PhD in Medical AI — Yonsei University"></div>
+    <div class="field-row">
+      <div class="field-group"><label>Deadline</label><input type="date" id="f-deadline" value="${it.deadline||""}"></div>
+      <div class="field-group"><label>Contact Info</label><input type="text" id="f-contactInfo" value="${esc(it.contactInfo||"")}" placeholder="Supervisor email / portal URL"></div>
+    </div>
+
+    <div class="field-section">Status</div>
+    <div class="status-select-row" id="status-row">
+      ${statuses.map(s=>`<div class="status-opt${it.status===s?" selected-"+s:""}" onclick="selectStatus('${s}')">${STATUS_LABEL[s]}</div>`).join("")}
+    </div>
+    <input type="hidden" id="f-status" value="${it.status||"pending"}">`;
+  }
+  document.getElementById("drawer-body").innerHTML = html;
+}
+
+function selectStatus(s){
+  document.getElementById("f-status").value = s;
+  const statuses = tab==="outreach"?OUTREACH_STATUSES:APP_STATUSES;
+  document.querySelectorAll(".status-opt").forEach(el=>{
+    const v = el.textContent.trim();
+    const k = statuses.find(x=>STATUS_LABEL[x]===v)||"pending";
+    el.className = "status-opt"+(k===s?" selected-"+s:"");
+  });
+}
+
+function saveEntry(){
+  const m = drawerMode;
+  if(!m) return;
+  let entry = {status: document.getElementById("f-status")?.value||"pending"};
+
+  if(m.tab==="outreach"){
+    const fields=["professorName","university","department","country","researchFocus","email","profileLink","dateEmailSent","responseDate","followUp1Due","followUp1Sent","followUp2Due","followUp2Sent"];
+    fields.forEach(f=>{ const el=document.getElementById("f-"+f); if(el) entry[f]=el.value.trim(); });
+    if(!entry.professorName){ alert("Please enter a professor name."); return; }
+  } else {
+    const fields=["positionName","deadline","contactInfo"];
+    fields.forEach(f=>{ const el=document.getElementById("f-"+f); if(el) entry[f]=el.value.trim(); });
+    if(!entry.positionName){ alert("Please enter a position name."); return; }
+  }
+
+  if(m.mode==="add"){
+    entry.id = uid();
+    data[m.tab][m.week].push(entry);
+  } else {
+    const old = data[m.tab][m.week][m.idx];
+    entry.id = old.id;
+    data[m.tab][m.week][m.idx] = entry;
+  }
+  save(); closeDrawer(); render();
+}
+
+function delEntry(week,idx){
+  if(!confirm("Remove this entry?")) return;
+  data[tab][week].splice(idx,1);
+  save(); render();
+}
+
+function openDrawer(){
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("backdrop").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closeDrawer(){
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("backdrop").classList.remove("open");
+  document.body.style.overflow="";
+  drawerMode = null;
+}
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="phd_hunt_backup_"+new Date().toISOString().slice(0,10)+".json";
+  a.click();
+}
+function importData(e){
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      const p=JSON.parse(ev.target.result);
+      if(p.outreach) data.outreach=p.outreach;
+      if(p.applications) data.applications=p.applications;
+      save(); render(); alert("Imported successfully!");
+    }catch(err){ alert("Invalid JSON file."); }
+  };
+  reader.readAsText(file);
+  e.target.value="";
+}
+
+// keyboard shortcut
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape") closeDrawer();
+});
+
+load();
+if(tab==="applications"){
+  document.getElementById("tab-o").classList.remove("active");
+  document.getElementById("tab-a").classList.add("active");
+}
+render();
+</script>
+</body>
+</html>
